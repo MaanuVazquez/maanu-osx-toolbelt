@@ -1,21 +1,18 @@
 # maanu-osx-toolbelt
 
-This repository contains macOS tools. `audio-defaults` is a `launchd` service. When a preferred audio device connects, the service makes it the default input or output and sets its volume to maximum.
+This repository contains a native macOS menu bar app. Its first tool makes a preferred audio device the default input or output when it connects.
 
 ## Repository layout
 
 - Put production source files and tool scripts under `src/`. Group files by tool. Keep tests under `tests/` and repository metadata at the root.
-- The existing audio tool still has files at the root. When you move them, update the installer, uninstaller, build commands, and ignore rules together. Do not add new production files at the root.
-- Do not commit compiled binaries or machine-specific configuration. Do not extend the legacy `audio-defaults.sh` polling script.
+- Do not commit compiled binaries or machine-specific configuration.
 
 ## Audio service rules
 
 - Use CoreAudio directly. Do not add a dependency for device selection.
 - Apply preferences at startup and when a preferred device appears. Do not override manual device changes while the preferred device stays connected.
-- Match device names exactly. Read `config.json` next to the executable, not from the working directory. Resolve script paths from `BASH_SOURCE` so installation works from any directory.
-- Keep the LaunchAgent label `com.maanu.audio-defaults` the same in the installer and uninstaller.
-
-The current build command is `swiftc audio-defaults.swift -o audio-defaults`. Use `./audio-defaults --list-inputs` and `./audio-defaults --list-outputs` to check the compiled CLI. `./install.sh` and `./uninstall.sh` change the current user's LaunchAgent. Do not run them as routine build checks.
+- Match device names exactly. Keep app preferences under the user's Library/Application Support directory. Use macOS Login Items for startup.
+- Build and test with the commands in [README.md](README.md).
 
 ## Tests
 

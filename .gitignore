@@ -62,8 +62,8 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 
 # Project-specific
-audio-defaults
 config.json
 .agents/
 .claude/
+.impeccable/review/
 
